@@ -6,7 +6,7 @@ import { MAX_FRAME_COUNT, MIN_FRAME_COUNT } from '../core/constants';
 
 const ALGORITHMS: Algorithm[] = ['FIFO', 'LRU', 'CLOCK'];
 
-/** 5号任务在此基础上接入单步轨迹、完整比较、Clock可视化和文件下载。 */
+/** 5号钱俊企在此基础上接入单步轨迹、完整比较、Clock可视化和文件下载。 */
 export function mountApp(container: HTMLElement): void {
   container.innerHTML = [
     '<main class="lab">',

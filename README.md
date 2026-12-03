@@ -2,7 +2,7 @@
 
 操作系统课程实践题目二，五人协作。使用 Vite + TypeScript，浏览器内完成模拟。
 
-这是可启动、可构建的初始框架。FIFO、LRU、Clock目前是待实现入口，点击运行会明确提示“算法尚未接入”，不会生成预填实验结果。
+当前为初始框架，FIFO、LRU、Clock 待实现，运行时会提示“算法尚未接入”。
 
 ## 启动项目
 
@@ -13,47 +13,28 @@ npm ci
 npm run dev
 ```
 
-打开 http://127.0.0.1:5173/。Windows PowerShell如果提示禁止运行脚本，可将命令中的npm写成npm.cmd。
-
-```bash
-npm run check
-npm run build
-npm run preview
-```
+打开 http://127.0.0.1:5173/。Windows PowerShell 如果提示禁止运行脚本，可将 `npm` 写成 `npm.cmd`。
 
 - `npm run check`：运行测试、类型检查和生产构建。
-- `npm run build`：生成dist目录。
-- `npm run preview`：在http://127.0.0.1:4173/预览构建结果。
+- `npm run build`：生成 `dist` 目录。
+- `npm run preview`：在 http://127.0.0.1:4173/ 预览构建结果。
 - `npm run test:watch`：开发时持续运行测试。
 
-工程用法可查阅[Vite文档](https://vite.dev/guide/)和[Vitest文档](https://vitest.dev/guide/)。
+## 当前进度
 
-## 已准备好的部分
+- 已有：基础页面、公共接口、输入校验及测试、E01 至 E05 预置输入、算法入口和完整 JSON 导出对象构造函数。
+- 待完成：三个算法及测试、逐步展示、Clock 状态与扫描展示、一键比较、文件下载、实验材料和部署。
+- “显示解释”默认关闭；重置、改输入、切换算法时保留选择，刷新后关闭。后续接入算法生成的逐步解释。
 
-- 工程配置、依赖锁文件、基础页面和移动端布局。
-- 公共类型、输入解析、参数校验、单算法入口和三算法比较入口。
-- E01至E05预置输入，其中E04分为3页框和4页框两个案例。
-- 单算法试跑入口、最终页框展示、结果比较区域。
-- “显示解释”开关，默认关闭；重置、改输入、切换算法时保留选择，刷新后关闭。
-- 完整JSON导出对象的构造函数，保留所有轨迹和解释字段。
-
-后续需要完成：三个算法、逐步展示、Clock内部状态与扫描展示、一键比较、文件下载、真实实验材料和最终部署。
-
-当前测试覆盖公共输入校验，不能据此认定三个算法已通过验收。
-
-## 五项抽签任务
-
-全组五人一起抽签，组长也参与。抽签后填写姓名。
+## 成员分工
 
 | 编号 | 姓名 | 主要修改位置 | 后续重点 |
 |---|---|---|---|
-| 1号 | 待填写 | src/core/algorithms/fifo.ts、src/core/validation.ts、src/core/simulate.ts | FIFO及解释、Belady对照、公共接口维护 |
-| 2号 | 待填写 | src/core/algorithms/lru.ts | LRU及解释、最近访问顺序、页框数对照 |
-| 3号 | 待填写 | src/core/algorithms/clock.ts | Clock及解释、引用位、指针和扫描 |
-| 4号 | 待填写 | src/cases/、experiments/、report/ | 实验、手算、解释核对、PPT和汇报 |
-| 5号 | 待填写 | src/ui/、src/styles.css、src/export/ | 单步与比较、Clock展示、解释开关接入逐步状态、下载和部署 |
-
-组长额外职责：初始项目框架搭建；汇总编写最终报告。
+| 1号 | 胡嘉 | src/core/algorithms/fifo.ts、src/core/validation.ts、src/core/simulate.ts | FIFO及解释、Belady对照、公共接口维护 |
+| 2号 | 张自豪 | src/core/algorithms/lru.ts | LRU及解释、最近访问顺序、页框数对照 |
+| 3号 | 姚志峰 | src/core/algorithms/clock.ts | Clock及解释、引用位、指针和扫描 |
+| 4号 | 曹宇哲 | src/cases/、experiments/、report/ | 实验、手算、解释核对、PPT和汇报 |
+| 5号 | 钱俊企（组长） | src/ui/、src/styles.css、src/export/、report/ | 单步与比较、Clock展示、解释开关、下载和部署；项目框架搭建；编写最终报告。 |
 
 ## 目录
 
@@ -89,36 +70,25 @@ report/                   最终报告和PPT
 7. 运行函数保留原名称和签名。增加字段前，先统一修改公共类型、接口文档和相关模块。
 8. 每人给自己的算法增加测试，保存实际输出和人工核对材料。
 
-## 上传到GitHub
+## Git 协作
 
-本地已经有Git提交记录。先在GitHub创建一个**空仓库**，不要额外初始化README、.gitignore或许可证。
-
-将下面的地址替换为你新建仓库的地址，在项目根目录执行：
+所有人直接在 `main` 开发、提交和推送，不使用 PR。开始修改前，以及本地提交后、推送前，统一同步远程：
 
 ```bash
-git remote add origin https://github.com/你的用户名/你的仓库名.git
-git push -u origin main
+git pull --rebase origin main
 ```
 
-这样会保留本地分段提交记录。具体步骤也可参考[GitHub官方说明](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github?platform=windows)。
+同步完成后用 `git push origin main` 推送。每次只提交一个小改动，不使用 `git merge`、`git pull --no-rebase` 或强制推送。日常命令和冲突处理见 [Git 协作规则](CONTRIBUTING.md)。
 
-组员从该仓库克隆，分别建分支，例如feat/fifo、feat/lru、feat/clock、feat/experiments、feat/ui。
+## 自动检查
 
-一个小改动验证通过后再提交，例如：
+每次推送到 `main` 后，[自动检查工作流](.github/workflows/check.yml)会安装依赖，并运行 `npm run check`，检查测试、类型和构建。也可在 GitHub 的 Actions 页面手动运行。
 
-```bash
-git switch -c feat/fifo
-npm run check
-git add src/core/algorithms/fifo.ts
-git commit -m "feat: 实现FIFO页面置换"
-git push -u origin feat/fifo
-```
-
-新增测试和实验文件也要加入本次提交。分支创建命令只需执行一次；后续保持小范围提交，再通过Pull Request合并。
+检查失败时打开对应日志，修复后正常提交并推送。自动检查在推送后运行，代码修改在本地提交前仍应执行 `npm run check`。
 
 ## 构建与提交材料
 
-部署时使用npm run build，发布dist目录；代码仓库根目录就是构建根目录。Vite已设置相对资源路径，可部署为静态网页。托管配置可参考[Vite部署文档](https://vite.dev/guide/static-deploy.html)。
+部署时执行 `npm run build`，发布 `dist` 目录。项目已设置相对资源路径，可部署为静态网页。
 
 正式提交前填写组号、姓名、演示网址、仓库网址，并记录：
 
@@ -126,4 +96,4 @@ git push -u origin feat/fifo
 git rev-parse HEAD
 ```
 
-该完整提交编号应与源码、线上程序和实验导出中的codeCommit对应。report、llm和individual中的材料按课程要求整理，真实实验记录完成后再进行项目验收。
+该完整提交编号应与源码、线上程序和实验导出中的 `codeCommit` 对应。按课程要求整理 `report/`、`llm/` 和 `individual/` 中的材料。
