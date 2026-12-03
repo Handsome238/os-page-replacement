@@ -1,0 +1,9 @@
+:root {
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: #202c2b;
+  background: #f6f7f4;
+  line-height: 1.6;
+}
+body { margin: 0; }
+main { max-width: 1120px; margin: 0 auto; padding: 64px 24px; }
+h1 { font-size: 36px; line-height: 1.3; }

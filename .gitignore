@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.vitest/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.tmp
+~$*
+.DS_Store
+Thumbs.db
+.idea/
