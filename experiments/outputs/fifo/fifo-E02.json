@@ -1,0 +1,316 @@
+{
+  "caseId": "E02",
+  "codeCommit": "3a3cd0725d26a81f94415102506d1c6bbec8e4ed",
+  "fifoSourceSHA256": "fbaeec1bd2244e24cef12e7eb314bd5c85687f03c44d85800801d9d03be33f9d",
+  "result": {
+    "ruleVersion": "1.0",
+    "algorithm": "FIFO",
+    "input": {
+      "sequence": [
+        1,
+        2,
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        2,
+        4,
+        1,
+        2
+      ],
+      "frameCount": 3
+    },
+    "initial": {
+      "frames": [
+        null,
+        null,
+        null
+      ],
+      "policyState": {
+        "kind": "FIFO",
+        "queue": []
+      }
+    },
+    "steps": [
+      {
+        "step": 1,
+        "page": 1,
+        "hit": false,
+        "evicted": null,
+        "frameIndex": 0,
+        "faultCount": 1,
+        "explanation": "页 1 缺页，装入下标最小的空页框 0。",
+        "frames": [
+          1,
+          null,
+          null
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            1
+          ]
+        },
+        "scans": []
+      },
+      {
+        "step": 2,
+        "page": 2,
+        "hit": false,
+        "evicted": null,
+        "frameIndex": 1,
+        "faultCount": 2,
+        "explanation": "页 2 缺页，装入下标最小的空页框 1。",
+        "frames": [
+          1,
+          2,
+          null
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            1,
+            2
+          ]
+        },
+        "scans": []
+      },
+      {
+        "step": 3,
+        "page": 1,
+        "hit": true,
+        "evicted": null,
+        "frameIndex": 0,
+        "faultCount": 2,
+        "explanation": "页 1 已在下标 0 的页框中，本次命中，装入顺序保持不变。",
+        "frames": [
+          1,
+          2,
+          null
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            1,
+            2
+          ]
+        },
+        "scans": []
+      },
+      {
+        "step": 4,
+        "page": 2,
+        "hit": true,
+        "evicted": null,
+        "frameIndex": 1,
+        "faultCount": 2,
+        "explanation": "页 2 已在下标 1 的页框中，本次命中，装入顺序保持不变。",
+        "frames": [
+          1,
+          2,
+          null
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            1,
+            2
+          ]
+        },
+        "scans": []
+      },
+      {
+        "step": 5,
+        "page": 3,
+        "hit": false,
+        "evicted": null,
+        "frameIndex": 2,
+        "faultCount": 3,
+        "explanation": "页 3 缺页，装入下标最小的空页框 2。",
+        "frames": [
+          1,
+          2,
+          3
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            1,
+            2,
+            3
+          ]
+        },
+        "scans": []
+      },
+      {
+        "step": 6,
+        "page": 1,
+        "hit": true,
+        "evicted": null,
+        "frameIndex": 0,
+        "faultCount": 3,
+        "explanation": "页 1 已在下标 0 的页框中，本次命中，装入顺序保持不变。",
+        "frames": [
+          1,
+          2,
+          3
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            1,
+            2,
+            3
+          ]
+        },
+        "scans": []
+      },
+      {
+        "step": 7,
+        "page": 2,
+        "hit": true,
+        "evicted": null,
+        "frameIndex": 1,
+        "faultCount": 3,
+        "explanation": "页 2 已在下标 1 的页框中，本次命中，装入顺序保持不变。",
+        "frames": [
+          1,
+          2,
+          3
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            1,
+            2,
+            3
+          ]
+        },
+        "scans": []
+      },
+      {
+        "step": 8,
+        "page": 1,
+        "hit": true,
+        "evicted": null,
+        "frameIndex": 0,
+        "faultCount": 3,
+        "explanation": "页 1 已在下标 0 的页框中，本次命中，装入顺序保持不变。",
+        "frames": [
+          1,
+          2,
+          3
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            1,
+            2,
+            3
+          ]
+        },
+        "scans": []
+      },
+      {
+        "step": 9,
+        "page": 2,
+        "hit": true,
+        "evicted": null,
+        "frameIndex": 1,
+        "faultCount": 3,
+        "explanation": "页 2 已在下标 1 的页框中，本次命中，装入顺序保持不变。",
+        "frames": [
+          1,
+          2,
+          3
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            1,
+            2,
+            3
+          ]
+        },
+        "scans": []
+      },
+      {
+        "step": 10,
+        "page": 4,
+        "hit": false,
+        "evicted": 1,
+        "frameIndex": 0,
+        "faultCount": 4,
+        "explanation": "页 4 缺页且页框已满，页 1 最早装入，从下标 0 的页框淘汰并装入页 4。",
+        "frames": [
+          4,
+          2,
+          3
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            2,
+            3,
+            4
+          ]
+        },
+        "scans": []
+      },
+      {
+        "step": 11,
+        "page": 1,
+        "hit": false,
+        "evicted": 2,
+        "frameIndex": 1,
+        "faultCount": 5,
+        "explanation": "页 1 缺页且页框已满，页 2 最早装入，从下标 1 的页框淘汰并装入页 1。",
+        "frames": [
+          4,
+          1,
+          3
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            3,
+            4,
+            1
+          ]
+        },
+        "scans": []
+      },
+      {
+        "step": 12,
+        "page": 2,
+        "hit": false,
+        "evicted": 3,
+        "frameIndex": 2,
+        "faultCount": 6,
+        "explanation": "页 2 缺页且页框已满，页 3 最早装入，从下标 2 的页框淘汰并装入页 2。",
+        "frames": [
+          4,
+          1,
+          2
+        ],
+        "policyState": {
+          "kind": "FIFO",
+          "queue": [
+            4,
+            1,
+            2
+          ]
+        },
+        "scans": []
+      }
+    ],
+    "summary": {
+      "accesses": 12,
+      "hits": 6,
+      "faults": 6,
+      "faultRate": 0.5
+    }
+  }
+}
