@@ -1,0 +1,129 @@
+<header class="masthead">
+  <div class="shell header-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+        <path d="m18 1 17 9-17 9L1 10zM1 18l4-2.2L18 23l13-7.2 4 2.2-17 9zM1 26l4-2.2L18 31l13-7.2 4 2.2-17 9z"/>
+      </svg>
+      <h1>页面置换实验</h1>
+      <span class="course">操作系统原理</span>
+    </div>
+    <div class="header-actions">
+      <button id="guide-open" class="btn plain" aria-haspopup="dialog" aria-label="算法说明">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zm0 0v14"/></svg>
+        <span>算法说明</span>
+      </button>
+      <button id="export" class="btn outline" aria-label="导出完整实验结果" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+        <span class="wide-label">导出完整实验结果</span><span class="short-label">导出</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="shell workspace" aria-label="页面置换算法模拟">
+  <section class="panel settings" aria-labelledby="settings-title">
+    <div class="section-head">
+      <h2 id="settings-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+        实验设置
+      </h2>
+      <button id="check-input" class="text-btn">检查输入</button>
+    </div>
+    <div class="settings-body">
+      <div class="field presets">
+        <label for="preset">预置案例</label>
+        <div class="select-wrap">
+          <select id="preset"><option value="">自定义序列</option></select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend>页框数</legend>
+        <div class="segments" id="frame-count"></div>
+      </fieldset>
+      <div class="field sequence-field">
+        <div class="field-line">
+          <label for="sequence">访问序列</label>
+          <span id="sequence-count" class="mono"></span>
+        </div>
+        <textarea id="sequence" rows="2" placeholder="输入页号" spellcheck="false" aria-describedby="sequence-hint feedback"></textarea>
+        <p id="sequence-hint" class="hint">用空格或逗号分隔，最多 30 项</p>
+        <p id="feedback" role="status" aria-live="polite"></p>
+      </div>
+      <fieldset class="field policies">
+        <legend>置换算法</legend>
+        <div id="algorithm"></div>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="panel trace" aria-labelledby="trace-title">
+    <div class="section-head">
+      <div class="trace-title">
+        <h2 id="trace-title">置换轨迹</h2>
+        <span id="active-algorithm"><span id="algorithm-name"></span><span id="algorithm-description"></span></span>
+      </div>
+      <label class="switch-label">
+        显示解释<input id="show-explanation" type="checkbox" role="switch" autocomplete="off">
+      </label>
+    </div>
+    <div class="trace-body">
+      <div class="trace-caption">
+        <span id="trace-mode"></span>
+        <span class="legend"><span><i class="swatch"></i>缺页装入</span><span><i class="swatch hit"></i>命中</span></span>
+      </div>
+      <div id="trace-scroll" class="trace-scroll" role="group" aria-label="各步访问后的页框，选择一列查看该步"></div>
+      <div id="current" aria-live="polite" aria-atomic="true"></div>
+      <div class="transport">
+        <button id="reset" class="btn plain">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>重置
+        </button>
+        <div class="playback">
+          <button id="previous" class="btn outline">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>上一步
+          </button>
+          <button id="next" class="btn primary">
+            下一步<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button id="run-current" class="btn outline">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 10 7L4 19zm15 0v14"/></svg>全部运行
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel comparison" aria-labelledby="comparison-title">
+    <div class="section-head">
+      <h2 id="comparison-title">算法比较</h2>
+      <span id="progress"></span>
+    </div>
+    <div class="comparison-table">
+      <table>
+        <caption class="sr-only">三种算法在相同访问步骤下的统计</caption>
+        <thead><tr>
+          <th scope="col">算法</th><th scope="col">当前页框</th><th scope="col">淘汰页</th>
+          <th scope="col">命中次数</th><th scope="col">缺页次数</th><th scope="col">缺页率</th>
+        </tr></thead>
+        <tbody id="comparison-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="section-head">
+    <h2 id="guide-title">算法说明</h2>
+    <button id="guide-close" aria-label="关闭" class="btn plain" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="guide-content">
+    <p>从空页框开始。访问的页已在内存中就记一次命中，否则记一次缺页。只有页框已满时才需要淘汰旧页。</p>
+    <dl>
+      <dt>FIFO · 先进先出</dt><dd>淘汰最早装入的页。命中时，队列顺序不变。</dd>
+      <dt>LRU · 最近最少使用</dt><dd>淘汰最久未访问的页。每次访问都把对应页移到队尾。</dd>
+      <dt>Clock · 时钟置换</dt><dd>命中时把引用位置为 1。缺页时从指针处扫描，遇到 1 就清零并前进，遇到空位或 0 就装入新页，再移动指针。</dd>
+    </dl>
+    <p>点选轨迹中的任意一列，查看这一步的结果。切换算法时保留当前步数，底部表格同步比较三种算法。</p>
+  </div>
+</dialog>
