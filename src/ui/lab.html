@@ -5,7 +5,7 @@
         <path d="m18 1 17 9-17 9L1 10zM1 18l4-2.2L18 23l13-7.2 4 2.2-17 9zM1 26l4-2.2L18 31l13-7.2 4 2.2-17 9z"/>
       </svg>
       <h1>页面置换实验</h1>
-      <span class="course">操作系统原理</span>
+      <span class="course">单进程访问模拟</span>
     </div>
     <div class="header-actions">
       <button id="guide-open" class="btn plain" aria-haspopup="dialog" aria-label="算法说明">
@@ -118,12 +118,13 @@
     </button>
   </div>
   <div class="guide-content">
-    <p>从空页框开始。访问的页已在内存中就记一次命中，否则记一次缺页。只有页框已满时才需要淘汰旧页。</p>
+    <p>本实验模拟单进程的页面访问。每次从空页框开始，访问的页已在内存中就记一次命中，否则记一次缺页。只有缺页且页框已满时才淘汰旧页。</p>
     <dl>
       <dt>FIFO · 先进先出</dt><dd>淘汰最早装入的页。命中时，队列顺序不变。</dd>
       <dt>LRU · 最近最少使用</dt><dd>淘汰最久未访问的页。每次访问都把对应页移到队尾。</dd>
       <dt>Clock · 时钟置换</dt><dd>命中时把引用位置为 1。缺页时从指针处扫描，遇到 1 就清零并前进，遇到空位或 0 就装入新页，再移动指针。</dd>
     </dl>
     <p>点选轨迹中的任意一列，查看这一步的结果。切换算法时保留当前步数，底部表格同步比较三种算法。</p>
+    <p class="hint" id="build-version"></p>
   </div>
 </dialog>

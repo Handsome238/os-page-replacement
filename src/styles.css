@@ -333,6 +333,7 @@ dialog { width: min(480px, 92%); padding: 0; color: var(--ink); max-height: 86dv
 dialog::backdrop { background: rgb(18 38 30 / 32%); }
 #guide-close { margin-right: -12px; }
 .guide-content { padding: 0 24px 24px; line-height: 1.8; color: var(--sub); }
+#build-version { overflow-wrap: anywhere; }
 dl { margin-block: 20px; }
 dt { font-size: 15px; font-weight: 600; color: var(--green); margin-top: 16px; }
 dd { margin-top: 4px; }

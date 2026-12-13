@@ -27,6 +27,8 @@ export function mountApp(container: HTMLElement): void {
   const reset = get<HTMLButtonElement>('#reset');
   const comparisonBody = get<HTMLTableSectionElement>('#comparison-body');
   const guide = get<HTMLDialogElement>('#guide');
+  const codeCommit = import.meta.env.VITE_CODE_COMMIT || null;
+  get('#build-version').textContent = codeCommit ? '程序版本 ' + codeCommit : '本地预览 · 未记录提交编号';
   let comparison: ComparisonResult | null = null;
   let selected: Algorithm = 'FIFO';
   let cursor = 0;
@@ -168,7 +170,7 @@ export function mountApp(container: HTMLElement): void {
     if (!comparison) return;
     const output = buildExport(comparison, {
       caseId: preset.value || null,
-      codeCommit: import.meta.env.VITE_CODE_COMMIT || null,
+      codeCommit,
       createdAt: new Date().toISOString(),
     });
     const file = new Blob([JSON.stringify(output, null, 2)], { type: 'application/json;charset=utf-8' });
