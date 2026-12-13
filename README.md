@@ -2,7 +2,9 @@
 
 操作系统原理课内实践 · 第六组 · 题目二「页面置换策略与缺页现象验证」
 
-[打开演示网页](https://handsome238.github.io/os-page-replacement/) · [GitHub 仓库](https://github.com/Handsome238/os-page-replacement) · [小组报告](report/第六组_页面置换实验报告.pdf) · [实验数据与复现方法](experiments/README.md)
+[打开演示网页](https://handsome238.github.io/os-page-replacement/) · [下载离线演示](https://github.com/Handsome238/os-page-replacement/releases/download/v1.0.0/offline-demo.html) · [GitHub 仓库](https://github.com/Handsome238/os-page-replacement) · [小组报告](report/第六组_页面置换实验报告.pdf) · [实验数据与复现方法](experiments/README.md)
+
+下载后双击 `offline-demo.html` 即可离线使用，无需安装 Node.js。
 
 演示、报告和正式实验输出对应的完整程序提交编号为 [`d7d919905f4b701370aa0bc82a041bda290b324b`](https://github.com/Handsome238/os-page-replacement/commit/d7d919905f4b701370aa0bc82a041bda290b324b)。后续材料提交单独记录。打开网页的“算法说明”可核对版本。
 
