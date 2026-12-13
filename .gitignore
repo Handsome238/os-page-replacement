@@ -1,5 +1,6 @@
 node_modules/
 dist/
+提交包/
 coverage/
 .vitest/
 playwright-report/
