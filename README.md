@@ -1,12 +1,16 @@
 # 页面置换实验
 
-操作系统课程实践题目二，五人协作。使用 Vite + TypeScript，浏览器内完成模拟。
+操作系统原理课内实践 · 第六组 · 题目二「页面置换策略与缺页现象验证」
 
-支持 FIFO、LRU 和 Clock 的单步推演、同步比较和完整实验数据导出。
+[打开演示网页](https://handsome238.github.io/os-page-replacement/) · [GitHub 仓库](https://github.com/Handsome238/os-page-replacement) · [小组报告](report/第六组_页面置换实验报告.pdf) · [实验数据与复现方法](experiments/README.md)
+
+演示、报告和正式实验输出对应的完整程序提交编号为 [`d7d919905f4b701370aa0bc82a041bda290b324b`](https://github.com/Handsome238/os-page-replacement/commit/d7d919905f4b701370aa0bc82a041bda290b324b)。后续材料提交单独记录。打开网页的“算法说明”可核对版本。
+
+本程序在浏览器中模拟单进程页面访问，支持 FIFO、LRU 和 Clock 的单步推演、同步比较和 JSON 导出。使用 Vite 和 TypeScript。
 
 ## 启动项目
 
-使用 Node.js 24，在仓库根目录执行：
+提交包解压后可以直接双击 `离线演示.html`。从源码启动需安装 Node.js 24，在含有 `package.json` 的目录执行以下命令。
 
 ```bash
 npm ci
@@ -30,13 +34,13 @@ npm run dev
 
 ## 成员分工
 
-| 编号 | 姓名 | 主要修改位置 | 后续重点 |
+| 编号 | 姓名 | 主要修改位置 | 职责 |
 |---|---|---|---|
 | 1号 | 胡嘉 | src/core/algorithms/fifo.ts、src/core/validation.ts、src/core/simulate.ts | FIFO及解释、Belady对照、公共接口维护 |
 | 2号 | 张自豪 | src/core/algorithms/lru.ts | LRU及解释、最近访问顺序、页框数对照 |
 | 3号 | 姚志峰 | src/core/algorithms/clock.ts | Clock及解释、引用位、指针和扫描 |
 | 4号 | 曹宇哲 | src/cases/、experiments/、report/ | 实验、手算、解释核对、PPT和汇报 |
-| 5号 | 钱俊企（组长） | src/ui/、src/styles.css、src/export/、report/ | 单步与比较、Clock展示、解释开关、下载和部署；项目框架搭建；编写最终报告。 |
+| 5号 | 钱俊企（组长） | src/ui/、src/styles.css、src/export/、report/ | 框架搭建、前端交互、逐步解释功能、单步演示与缺页比较、统筹与报告编写 |
 
 ## 目录
 
@@ -88,14 +92,10 @@ git pull --rebase origin main
 
 检查失败时打开对应日志，修复后正常提交并推送。自动检查在推送后运行，代码修改在本地提交前仍应执行 `npm run check`。
 
-## 构建与提交材料
+## 构建、部署与打包
 
-部署时执行 `npm run build`，发布 `dist` 目录。项目已设置相对资源路径，可部署为静态网页。
+运行 `npm run build` 和 `npm run preview` 可预览生产构建。提交包中的 `SOURCE_COMMIT` 记录了程序版本，解压后重新构建仍使用该编号。直接在 Git 仓库构建则默认记录当前提交编号。
 
-正式提交前填写组号、姓名、演示网址、仓库网址，并记录：
+线上版使用 GitHub Pages。在仓库的 Settings → Pages 选择 GitHub Actions，再到 Actions → [发布实验网页](.github/workflows/pages.yml) → Run workflow，选择 main 并填入上方完整程序提交编号。工作流先检查测试与构建，只发布 `dist/`。更新文档不会触发重新部署。
 
-```bash
-git rev-parse HEAD
-```
-
-该完整提交编号应与源码、线上程序和实验导出中的 `codeCommit` 对应。按课程要求整理 `report/`、`llm/` 和 `individual/` 中的材料。
+在仓库中使用 Python 3.10 或更高版本执行 `python scripts/package_submission.py`，按本次程序版本重新构建并生成课程压缩包。脚本只打包已纳入 Git 的课程材料，汇报用 PPT 放在 `report/` 并提交后可重新打包。演示和复现不依赖 Python。
